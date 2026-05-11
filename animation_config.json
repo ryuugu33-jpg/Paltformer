@@ -1,0 +1,39 @@
+{
+    "idle": {
+        "file": "AnimationIdle.png",
+        "frames": 21,
+        "rows": 6,
+        "columns": 4,
+        "width": 210,
+        "height": 448,
+        "animation_speed": 100,
+        "reverse_loop": false,
+        "scale": 0.5
+    },
+    "walk": {
+        "file": "AnimationWalk.png",
+        "frames": 28,
+        "rows": 7,
+        "columns": 4,
+        "width": 210,
+        "height": 448,
+        "animation_speed": 100,
+        "reverse_loop": false,
+        "scale": 0.5
+    },
+    "jump": {
+        "file": "AnimationJump.png",
+        "frames": 21,
+        "rows": 6,
+        "columns": 4,
+        "width": 210,
+        "height": 448,
+        "animation_speed": 100,
+        "reverse_loop": false,
+        "scale": 0.5
+    },
+    "global_hitbox": {
+        "width": 60,
+        "height": 180
+    }
+}
