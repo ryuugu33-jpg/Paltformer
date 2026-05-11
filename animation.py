@@ -67,10 +67,12 @@ class Animation:
 
     def update(self):
         now = pygame.time.get_ticks()
-        if now - self.last_update_time > self.animation_speed:
+        # Use a loop to handle multiple frame advances if the game lags,
+        # and to keep the timing consistent.
+        while now - self.last_update_time >= self.animation_speed and self.animation_speed > 0:
             self.sequence_index = (self.sequence_index + 1) % len(self.frame_sequence)
             self.current_frame_index = self.frame_sequence[self.sequence_index]
-            self.last_update_time = now
+            self.last_update_time += self.animation_speed
 
     def get_current_frame(self, flip=False):
         frame = self.frames[self.current_frame_index]

@@ -47,14 +47,31 @@ class Player:
 
         # Horizontal movement
         self.pos.x += self.vel.x
-        self.rect.x = int(self.pos.x)
+        self.rect.x = round(self.pos.x)
         self.collide_with_platforms(platforms, 'horizontal')
+        self.pos.x = self.rect.x
 
         # Vertical movement
         self.pos.y += self.vel.y
-        self.rect.y = int(self.pos.y)
-        self.on_ground = False # Reset before collision check
+        self.rect.y = round(self.pos.y)
         self.collide_with_platforms(platforms, 'vertical')
+        self.pos.y = self.rect.y
+
+        # After vertical collision, we check if we are actually on ground for stability
+        self.on_ground = self.check_on_ground(platforms)
+        if self.on_ground and self.vel.y > 0:
+            self.vel.y = 0
+
+    def check_on_ground(self, platforms):
+        # Check 1 pixel below the current position
+        test_rect = self.rect.copy()
+        test_rect.y += 1
+        for platform_rect in platforms:
+            if test_rect.colliderect(platform_rect):
+                # If we are moving down or stationary, we are grounded
+                if self.vel.y >= 0:
+                    return True
+        return False
 
     def collide_with_platforms(self, platforms, direction):
         for platform_rect in platforms:
@@ -64,16 +81,12 @@ class Player:
                         self.rect.right = platform_rect.left
                     elif self.vel.x < 0:
                         self.rect.left = platform_rect.right
-                    self.pos.x = self.rect.x
                 elif direction == 'vertical':
                     if self.vel.y > 0:
                         self.rect.bottom = platform_rect.top
-                        self.on_ground = True
-                        self.vel.y = 0
                     elif self.vel.y < 0:
                         self.rect.top = platform_rect.bottom
-                        self.vel.y = 0
-                    self.pos.y = self.rect.y
+                    self.vel.y = 0
 
     def update_state(self):
         previous_state = self.current_state
@@ -91,21 +104,14 @@ class Player:
         self.animations[self.current_state].update()
 
     def draw(self, surface):
-        # Get current frame from the active animation
-        # Flip is False if facing_left (since default is left)
-        # Flip is True if facing_right (facing_left is False)
         flip = not self.facing_left
         frame = self.animations[self.current_state].get_current_frame(flip=flip)
 
-        # Center the sprite on the hitbox
         frame_rect = frame.get_rect()
         frame_rect.centerx = self.rect.centerx
         frame_rect.bottom = self.rect.bottom
 
         surface.blit(frame, frame_rect)
-
-        # Uncomment to debug hitbox
-        # pygame.draw.rect(surface, (255, 0, 0), self.rect, 2)
 
     def update(self, platforms):
         self.handle_input()

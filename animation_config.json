@@ -8,7 +8,7 @@
         "height": 448,
         "animation_speed": 100,
         "reverse_loop": false,
-        "scale": 0.5
+        "scale": 0.25
     },
     "walk": {
         "file": "AnimationWalk.png",
@@ -19,7 +19,7 @@
         "height": 448,
         "animation_speed": 100,
         "reverse_loop": false,
-        "scale": 0.5
+        "scale": 0.25
     },
     "jump": {
         "file": "AnimationJump.png",
@@ -30,10 +30,10 @@
         "height": 448,
         "animation_speed": 100,
         "reverse_loop": false,
-        "scale": 0.5
+        "scale": 0.25
     },
     "global_hitbox": {
-        "width": 60,
-        "height": 180
+        "width": 30,
+        "height": 90
     }
 }
